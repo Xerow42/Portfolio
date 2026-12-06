@@ -5,7 +5,7 @@ export const projects: Project[] = [
     "slug": "northstar-retail",
     "title": "Northstar Retail — Enterprise Data Intelligence Platform",
     "status": "documented",
-    "shortDescription": "A local retail analytics platform using PySpark, Bronze/Silver/Gold Parquet, Power BI and a cited document assistant. The validated release is preserved while a simpler, learning-oriented core is planned.",
+    "shortDescription": "A local retail analytics platform combining PySpark ETL, Bronze/Silver/Gold Parquet storage, Power BI reporting and a document assistant with source citations.",
     "category": [
       "Data Engineering",
       "Big Data",
@@ -25,24 +25,16 @@ export const projects: Project[] = [
       "Ollama",
       "GitHub Actions"
     ],
-    "role": "Personal engineering project focused on data pipelines, dimensional modeling, analytics and document question answering. A learning-oriented refactor is planned to make the core easier to reconstruct and explain.",
+    "role": "Personal engineering project focused on data pipelines, dimensional modeling, analytics and document question answering.",
     "timeframe": "November – December 2026",
     "links": [
       {
-        "label": "GitHub — Source Code",
+        "label": "GitHub — Source Code & Documentation",
         "url": "https://github.com/Xerow42/enterprise-data-intelligence"
-      },
-      {
-        "label": "Case Study & Demo",
-        "url": "https://github.com/Xerow42/enterprise-data-intelligence/blob/main/docs/case_study.md"
-      },
-      {
-        "label": "Release Status",
-        "url": "https://github.com/Xerow42/enterprise-data-intelligence/blob/main/docs/release_status.md"
       }
     ],
     "problem": "Retail managers need reliable sales, inventory and return indicators, as well as trustworthy answers about operating procedures. Raw transactions can contain invalid values, duplicate keys and inconsistent references, while a language model may produce plausible but unsupported answers. Northstar uses synthetic retail data to demonstrate how these problems can be addressed in a reproducible local platform.",
-    "solution": "A local PySpark ETL pipeline preserves raw inputs, validates transactions, joins orders with order lines and publishes monthly sales in Parquet. Power BI provides dimensional reporting, while FastAPI and React expose the sales dashboard. A local document assistant retrieves relevant report sections and optionally uses Qwen2.5 through Ollama. The existing release is retained; the proposed learning edition will streamline the implementation without changing the core objectives.",
+    "solution": "A batch-oriented PySpark pipeline preserves raw inputs, validates transactions, joins orders with order lines and publishes monthly sales in Parquet. Power BI provides dimensional reporting, while FastAPI and React expose sales indicators. A document assistant retrieves relevant report sections and supports local Qwen2.5 inference through Ollama.",
     "features": [
       "Bronze: preserve original synthetic CSV inputs and Markdown reports.",
       "Silver: validate, type and join orders and order lines; retain rejected records with reasons.",
@@ -50,37 +42,34 @@ export const projects: Project[] = [
       "Repeatable batch processing using input fingerprints and a publication manifest.",
       "Four-page Power BI report with ten DAX measures and shared Product, Store and Calendar dimensions.",
       "Read-only FastAPI endpoints and React dashboard for sales KPIs and document questions.",
-      "Keyword-based retrieval, local Ollama model support, source citations and explicit abstention.",
-      "Automated tests and GitHub Actions; advanced storage emulation and forecasting are optional extensions of the existing release."
+      "Keyword-based document retrieval, local Ollama model support, source citations and explicit abstention.",
+      "Automated regression tests and GitHub Actions."
     ],
-    "architecture": "Synthetic orders and order items → Bronze raw files → PySpark validation and joins → Silver sales lines and rejected records → Gold monthly Parquet → FastAPI → React. A separate dimensional export supports Power BI Desktop, using sales, returns and inventory facts. Bronze Markdown sections feed the local document assistant. The planned learning edition will retain this flow, simplify batch publication and make advanced infrastructure optional.",
+    "architecture": "Synthetic orders and order items → Bronze raw files → PySpark validation and joins → Silver sales lines and rejected records → Gold monthly Parquet → FastAPI → React. A separate dimensional export supports Power BI Desktop using sales, returns and inventory facts. Markdown sections from the source reports feed the document assistant.",
     "technicalImplementation": [
-      "Read CSV inputs, validate fields and duplicate keys, join accepted order lines to valid orders, and calculate gross and net sales using fixed-point decimals.",
-      "Aggregate accepted lines by calendar month and write typed Parquet outputs. The existing release uses a local PyArrow writer for Windows compatibility; the planned refactor will prefer native Spark writes if verified.",
-      "Use source fingerprints and a manifest for repeatable publication. The learning edition is intended to assume a single writer while retaining complete-batch publication.",
-      "Model sales, returns and inventory at their own grains using shared Product, Store and Calendar dimensions; implement Power BI measures with DAX.",
-      "Expose monthly results through FastAPI and display them in React. Power BI uses a separate export rather than automatic dashboard synchronization.",
-      "Rank Markdown sections by keyword overlap and pass retrieved excerpts to the optional local model. Verify the quotation and return a source citation or abstain. The existing release also uses reviewed questions and additional scope checks.",
-      "Keep automated regression checks; the planned simpler assistant must be evaluated independently before its results are published."
+      "Read CSV inputs, validate fields and duplicate keys, join accepted order lines to valid orders and calculate gross and net sales using fixed-point decimals.",
+      "Aggregate accepted lines by calendar month and write typed Parquet outputs.",
+      "Use source fingerprints and a publication manifest for repeatable batch processing.",
+      "Model sales, returns and inventory at their own grains using shared Product, Store and Calendar dimensions; implement reporting measures with DAX.",
+      "Expose monthly results through FastAPI and display them in React. Power BI uses a separate dimensional export.",
+      "Rank Markdown sections by keyword overlap and use retrieved excerpts as context for local model inference. Verify source quotations and return citations or abstain when evidence is insufficient.",
+      "Maintain automated checks for data processing and API behavior."
     ],
     "challenges": [
       "Rejecting malformed and ambiguous records while preserving traceability and accurate monetary calculations.",
       "Ensuring repeated runs do not duplicate results and readers do not see partial batches.",
       "Selecting fact table grains and DAX denominators that reflect the business meaning of each indicator.",
-      "Distinguishing an existing quotation from a genuinely relevant answer; keyword retrieval is not semantic vector search.",
-      "Balancing reproducibility and maintainability with an implementation that can be reconstructed from first principles."
+      "Distinguishing an existing quotation from a genuinely relevant answer: keyword retrieval is not vector search, and an exact quotation is not proof of semantic correctness."
     ],
     "results": [
-      "Existing validated local release: synthetic sales reconcile to €85 gross, €5 discounts, €80 net before refunds, two orders, six units and €40 average basket.",
-      "Existing Power BI release: four pages and ten DAX measures; Desktop checks are recorded for 5 December 2026.",
-      "Existing assistant release: 19/20 correct answer-or-abstention decisions on an independent synthetic evaluation. This score is not a result of the planned learning refactor and does not establish real-world accuracy.",
-      "The existing release has nine of ten original requirements documented as accepted; storage emulation is local, not live AWS or Azure deployment."
+      "Reference synthetic fixture: €85 gross, €5 discounts, €80 net before refunds, two orders, six units and €40 average basket. January and February net sales are €50 and €30 respectively.",
+      "The repository includes an editable Power BI report with four pages and ten DAX measures.",
+      "The local application exposes sales indicators and source-linked document answers. See the repository for implementation details and current verification evidence."
     ],
     "futureImprovements": [
-      "Develop and validate a separate learning/core branch with a simpler single-writer ETL, minimal manifest, transparent Parquet storage and a direct RAG workflow.",
-      "Re-evaluate citation correctness, abstention and API compatibility after refactoring; publish only measured results.",
-      "Use a straightforward dimensional export for manual Power BI reconstruction; retain the existing report and advanced tooling separately.",
-      "Treat cloud emulators, forecasting, scheduled refresh and concurrent publication as optional advanced extensions. Live cloud execution remains unverified."
+      "Extend the synthetic dataset and test data quality on larger and more varied batches.",
+      "Expand the independent document evaluation and measure retrieval relevance and abstention quality.",
+      "Improve maintainability and repeatable local execution."
     ]
   },
   {
