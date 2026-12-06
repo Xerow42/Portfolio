@@ -82,7 +82,7 @@ export const projects: Project[] = [
       "Use a straightforward dimensional export for manual Power BI reconstruction; retain the existing report and advanced tooling separately.",
       "Treat cloud emulators, forecasting, scheduled refresh and concurrent publication as optional advanced extensions. Live cloud execution remains unverified."
     ]
-  }
+  },
   {
   slug: "qcm-corrector",
   title: "QCM Corrector",
