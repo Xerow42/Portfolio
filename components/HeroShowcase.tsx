@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
  * invented screenshot — just the project's own title, category, tech and
  * first verified highlight, so it can never drift from what's actually true.
  */
-const HIGHLIGHT_SLUGS = ["qcm-corrector", "dataflow", "visionai"] as const;
+const HIGHLIGHT_SLUGS = ["northstar-retail", "qcm-corrector", "dataflow"] as const;
 
 export function HeroShowcase() {
   const items = HIGHLIGHT_SLUGS.map((slug) => projects.find((project) => project.slug === slug)).filter(
