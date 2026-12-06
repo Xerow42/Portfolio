@@ -4,7 +4,7 @@ Personal developer portfolio of **Khalil Lamrabet**, engineering student special
 
 ## Content
 
-Six projects are documented under `/projects`: **QCM Corrector**, **DataFlow**, **VisionAI**, **DocuMind**, a complaint-management CRM and a user-management web app (the last two built during internships). Each page follows the same structure: problem, solution, features, architecture, technical implementation, challenges, results and future improvements, with links to the source code where it is public.
+Seven projects are documented under `/projects`: **Northstar Retail**, **QCM Corrector**, **DataFlow**, **VisionAI**, **DocuMind**, a complaint-management CRM and a user-management web app (the last two built during internships). Each page follows the same structure: problem, solution, features, architecture, technical implementation, challenges, results and future improvements, with links to the source code where it is public.
 
 Project descriptions state what is implemented and verified, and list open work under "Future improvements". Edit `data/projects.ts` to update them; keep claims limited to things you can demonstrate.
 
@@ -35,7 +35,7 @@ Project descriptions state what is implemented and verified, and list open work 
 ├── components/                 # SiteHeader, ProjectCard, Timeline, CodePanel, ...
 ├── data/
 │   ├── profile.ts              # Contact info, education, experience, skills
-│   ├── projects.ts             # The 6 projects — edit this to add content
+│   ├── projects.ts             # The 7 projects — edit this to add content
 │   └── types.ts
 └── public/resume/              # CV PDF served at /resume/Khalil_Lamrabet_CV.pdf
 ```
