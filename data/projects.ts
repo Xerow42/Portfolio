@@ -2,6 +2,94 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    "slug": "northstar-retail",
+    "title": "Northstar Retail — Enterprise Data Intelligence Platform",
+    "status": "documented",
+    "shortDescription": "An end-to-end retail data platform combining PySpark ETL, a Bronze/Silver/Gold architecture, Power BI reporting, and a local retrieval-augmented generation (RAG) assistant with verifiable source citations.",
+    "category": [
+      "Data Engineering",
+      "Big Data",
+      "Artificial Intelligence",
+      "Data Science"
+    ],
+    "tech": [
+      "Python",
+      "PySpark",
+      "Parquet",
+      "PyArrow",
+      "Power BI",
+      "DAX",
+      "FastAPI",
+      "React",
+      "RAG",
+      "Qwen2.5",
+      "Ollama",
+      "GitHub Actions",
+      "Moto (S3 emulator)",
+      "Azurite (Azure Blob emulator)"
+    ],
+    "role": "Personal engineering project focused on data pipelines, dimensional modeling, analytics and grounded document question answering.",
+    "timeframe": "November – December 2026",
+    "links": [
+      {
+        "label": "GitHub — Source Code",
+        "url": "https://github.com/Xerow42/enterprise-data-intelligence"
+      },
+      {
+        "label": "Case Study & Demo",
+        "url": "https://github.com/Xerow42/enterprise-data-intelligence/blob/main/docs/case_study.md"
+      },
+      {
+        "label": "Release Status",
+        "url": "https://github.com/Xerow42/enterprise-data-intelligence/blob/main/docs/release_status.md"
+      }
+    ],
+    "problem": "Retail managers need reliable sales, inventory and return indicators, as well as trustworthy answers about operating procedures. Raw transactions can contain invalid values, duplicate keys and inconsistent references, while a language model may produce plausible but unsupported answers. Northstar uses synthetic retail data to demonstrate how these problems can be addressed in a reproducible local platform.",
+    "solution": "Built a batch-oriented PySpark pipeline that preserves raw source files, validates transactions, publishes typed Parquet tables and exposes trusted sales metrics through FastAPI and React. A separate Power BI semantic model supports dimensional analysis. A local RAG-style assistant retrieves relevant report sections and uses reviewed answers or Qwen2.5 through Ollama, returning source citations or abstaining when evidence is insufficient.",
+    "features": [
+      "Medallion architecture with immutable Bronze snapshots, validated Silver order and sales-line tables, and Gold monthly sales aggregates.",
+      "Data-quality rules for dates, identifiers, duplicate keys, numeric bounds, discounts and referential integrity; rejected records retain their source values and reason.",
+      "Content-addressed batch publication using SHA-256 fingerprints, manifests, row-count reconciliation and safe replay without duplicate batches.",
+      "Power BI report with four pages and ten DAX measures, date, region and product-category filters, and sales, inventory, returns and freshness indicators.",
+      "Read-only FastAPI endpoints for health, monthly KPIs, report search and cited document answers, consumed by a React dashboard.",
+      "Local retrieval-augmented assistant with keyword-ranked passages, optional Qwen2.5 1.5B inference through Ollama, verbatim citation verification and explicit abstention.",
+      "Local S3-compatible ingestion and Azure Blob storage round-trip demonstrations using Moto and Azurite; no paid cloud account required.",
+      "Cross-platform GitHub Actions checks, Windows launcher, recorded dashboard walkthrough and optional demand-forecasting exercise."
+    ],
+    "architecture": "Synthetic CSV and Markdown sources → immutable Bronze snapshots → PySpark validation, joins and aggregation → Silver and Gold Parquet + rejection tables + batch manifest. Gold feeds the read-only FastAPI/React dashboard; an exported dimensional model feeds Power BI Desktop. The document assistant retrieves sections from the batch-specific Bronze reports and optionally queries a local LLM before verifying citations. A separate integration demo transfers raw and curated files through local S3 and Azure Blob emulators.",
+    "technicalImplementation": [
+      "Used Spark DataFrames with explicit typing and fixed-point decimal amounts to compute line revenue after discounts and aggregate monthly sales by calendar year and month.",
+      "Published Parquet with PyArrow in bounded groups from Spark partitions for Windows portability; the local writer is not a distributed cloud writer.",
+      "Generated deterministic batch identifiers from source fingerprints and rule version, verified existing batch checksums, and staged complete outputs before atomic local publication.",
+      "Built a dimensional Power BI model with Product, Store and Calendar dimensions and separate sales, returns and inventory fact tables; publication metadata is disconnected from business filters.",
+      "Exposed published Parquet through FastAPI with validated input parameters, decimal-safe JSON serialization and batch-specific source links.",
+      "Ranked document sections by overlapping normalized keywords; passed up to four retrieved passages to the optional local model and verified the selected quotation against its source.",
+      "Evaluated document answers and abstentions using labeled synthetic question sets; added scope checks after observing unsupported answers during development.",
+      "Implemented local S3 and Azure Blob API emulation and documented a separate path for authenticated AWS and Azure Databricks execution."
+    ],
+    "challenges": [
+      "Keeping monetary calculations exact and rejecting malformed or ambiguous transaction records rather than silently accepting them.",
+      "Making repeated and concurrent batch publication safe while preserving the original data and audit trail.",
+      "Choosing the correct grain for sales, returns and inventory and avoiding misleading ratios when denominators are missing.",
+      "Preventing a real but irrelevant quotation from being presented as a valid answer: citation matching alone does not establish relevance.",
+      "Providing a reproducible demonstration without paid cloud resources and distinguishing emulator results from actual provider execution."
+    ],
+    "results": [
+      "Delivered a reproducible local platform covering ingestion, transformation, reporting and document question answering.",
+      "Reconciled the synthetic sales fixture to €85 gross, €5 discounts, €80 net before refunds, two orders, six units and a €40 average basket.",
+      "Delivered four Power BI pages with ten DAX measures; repository release notes record successful checks in Power BI Desktop on Windows on 5 December 2026.",
+      "Recorded 19/20 correct answer-or-abstention decisions on the first independent synthetic evaluation using the local Qwen2.5 model; this does not establish generalization to real enterprise documents.",
+      "Verified the local storage demonstration with checksums and matching monthly amounts after S3-compatible ingestion and Azure Blob readback.",
+      "Provided acceptance evidence for nine of the ten original requirements; live AWS and Azure execution remains outside the no-account release."
+    ],
+    "futureImprovements": [
+      "Validate genuine AWS S3 and Azure Databricks execution with sanitized provider receipts, distributed writes and cost controls.",
+      "Extend the document corpus and independent evaluation, explore embeddings and vector retrieval, and measure retrieval relevance.",
+      "Introduce Delta Lake transaction logs and orchestration with Airflow; explore Kafka and Spark Structured Streaming for event-driven ingestion.",
+      "Expand realistic retail fixtures, production monitoring, dashboard visualizations and scale testing."
+    ]
+  },
+  {
   slug: "qcm-corrector",
   title: "QCM Corrector",
   status: "documented",
