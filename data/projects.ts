@@ -26,7 +26,7 @@ export const projects: Project[] = [
       "GitHub Actions"
     ],
     "role": "Personal engineering project focused on data pipelines, dimensional modeling, analytics and document question answering.",
-    "timeframe": "November – December 2026",
+    "timeframe": "October – December 2026",
     "links": [
       {
         "label": "GitHub — Source Code & Documentation",
